@@ -1,47 +1,65 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+<script>
+export default {
+	data() {
+		return {
+			count: 0,
+		};
+	},
+	methods: {
+		increase() {
+			this.count++;
+		},
+
+		decrease() {
+			this.count--;
+		},
+	},
+};
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+	<main>
+		<h1>Counter</h1>
+		<span id="value">{{ count }}</span>
+		<div class="button">
+			<button @click="decrease()" id="decrease">-</button>
+			<button @click="increase()" id="increase">+</button>
+		</div>
+	</main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+main {
+	text-align: center;
+	background-color: #636262;
+	padding: 20px;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+#value {
+	font-size: 80px;
+	font-weight: bold;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.button {
+	display: flex;
+	gap: 20px;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+button {
+	background-color: #505050;
+	padding: 5px 30px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-size: 20px;
+	color: #fff;
+	border: none;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+button:hover {
+	background-color: #949393;
 }
 </style>
